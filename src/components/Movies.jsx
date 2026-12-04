@@ -6,7 +6,7 @@ import { paginate } from "../utils/paginate";
 import Sidebar from "./common/sidebar";
 import { getGenres } from "../services/genreService";
 import _ from "lodash";
-import Link from "react-router-dom/Link";
+import { Link } from "react-router-dom";
 import SearchBox from './common/searchBox';
 import { toast } from 'react-toastify';
 
@@ -92,8 +92,8 @@ class Movie extends Component {
 
   render() {
     const { length: count } = this.state.movies;
-    const { currentPage, pageSize, sortColumn } = this.state;
-    const user = this.props;
+    const { currentPage, pageSize, sortColumn, searchQuery } = this.state;
+    const { user } = this.props;
 
     if (count === 0) {
       return (
@@ -103,7 +103,7 @@ class Movie extends Component {
       );
     }
 
-    const { totalCount, data: movies, searchQuery } = this.getPageData();
+    const { totalCount, data: movies } = this.getPageData();
 
     return (
       <React.Fragment>
@@ -116,7 +116,7 @@ class Movie extends Component {
             />
           </div>
           <div className="col-10">
-            {!user && (<Link to="/movies/new" className="btn btn-primary">New Movie</Link>)}
+            {user && (<Link to="/movies/new" className="btn btn-primary">New Movie</Link>)}
             <p className="text-success lead mt-3">
               Now Showing {totalCount} Movies in the database
             </p>
